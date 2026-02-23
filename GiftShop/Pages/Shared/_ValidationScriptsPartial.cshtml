@@ -1,0 +1,29 @@
+﻿
+<script src="~/lib/jquery/jquery.min.js"></script>
+<script src="~/lib/jquery-validate/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+<script>
+    // Enable live validation: validate individual fields on input/change for immediate feedback
+    (function ($) {
+        $(function () {
+            // Ensure unobtrusive validation is parsed
+            if (typeof $.validator !== 'undefined' && typeof $.validator.unobtrusive !== 'undefined') {
+                $.validator.unobtrusive.parse(document);
+
+                // Validate the field on input/change events
+                $('form').on('input change', 'input, select, textarea', function () {
+                    // Only validate when the field has a name and the validator exists
+                    if ($(this).attr('name')) {
+                        $(this).valid();
+                    }
+                });
+
+                // Also configure onkeyup to validate quickly while typing
+                $.validator.setDefaults({
+                    onkeyup: function (element) { $(element).valid(); }
+                });
+            }
+        });
+    })(jQuery);
+</script>

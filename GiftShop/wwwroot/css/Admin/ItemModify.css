@@ -1,0 +1,82 @@
+﻿body {}
+    
+.item-form{
+    display:flex;
+    flex-direction: column;
+    justify-content:center;
+      }
+    .item-form > div {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        border-bottom: 1px solid darkgrey;
+        padding-block: 2rem;
+        margin-inline: 10rem;
+    }
+    .item-form label {
+        margin-block: 1rem;
+        color: black;
+        font-weight: bold;
+        font-size: 20px
+    }
+/**تصویر*/
+.item-image {
+        
+        padding-block: 1rem;
+    }
+.item-image img{
+    max-width: 200px;
+    max-height: 200px;
+}
+ .item-image .image-label {
+        margin-block: 1rem;
+        color: black;
+        font-weight:bold;
+        font-size: 20px
+  }
+.item-image input{
+    max-width:300px
+}
+/**تام*/
+.item-name input {
+    max-width: 300px;
+}
+/**موجودی*/
+.item-stock input {
+    max-width: 100px;
+}
+/**کاتوگوری*/
+.item-category select{
+    max-width: 300px;
+}
+/**توضیح*/
+.item-description input{
+    min-width:400px;
+    width:fit-content;
+    text-wrap:pretty;
+    max-height:300px;
+    overflow-y:auto;
+    resize:vertical;
+
+}
+/**قیمت*/
+.item-price input{
+    max-width: 200px;
+}
+/**تخفیف*/
+.item-discount div span {
+    margin-inline: 0.7rem;
+    margin-top: 3px;
+    text-wrap:nowrap;
+}
+#discount-checkbox{
+    transform: scale(1.8);
+}
+/**دکمه ثبت*/
+.item-submit-btn{
+    margin-inline:auto;
+    height: 50px;
+    width: 200px;
+    font-weight:bold;
+}

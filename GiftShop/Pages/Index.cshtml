@@ -1,0 +1,119 @@
+﻿@page
+@using GiftShop.Model
+@model IndexModel
+@{
+    // تنظیمات اولیه‌ی صفحه
+    ViewData["Title"] = "Home page";
+    Layout = "_Layout"; // استفاده از لایوت اصلی سایت
+    var categories = @Model.Categories;
+}
+
+<body>
+
+    <!-- پنل محصولات ویژه -->
+	<div id ="firstPannel" class="pt-3 shadow rounded-5 mb-5" style="background-color: lavender;">
+
+        <!-- عنوان بخش -->
+        <h1 id="list-title" class="text-center">فروش ویژه</h1>
+
+        <!-- اسلایدر افقی محصولات (اسکرول افقی با Flex) -->
+        <div class="d-flex flex-nowrap my-2 overflow-x-auto">
+
+            @foreach (var item in Model.SpacialItemCards)
+            {
+                // رندر کردن کارت محصول با Partial View
+                <partial name="_ItemCard" model="item" />
+
+                // نسخه Async رندر (در صورت نیاز)
+                await Html.PartialAsync("_ItemCard", item);
+            }
+            <a class="border-1 rounded-5 shadow text-decoration-none text-black text-nowrap h-50 my-auto mx-2 p-3"
+               asp-page="/Items/Index" asp-route-specialprice="true">نمایش همه
+            </a>
+
+        </div>
+    </div>
+
+    <!-- اسلایدر بنرهای تبلیغاتی -->
+    <div class="swiper mt-3 mb-5 mx-2 banner-swiper">
+
+        <!-- رپپر مربوط به اسلایدها -->
+        <div class="swiper-wrapper banner-swiper-wraper">
+            <div class="swiper-slide banner-swiper-slide"><a href="#"><img src="./image/bannerOne.jpg" /></a></div>
+            <div class="swiper-slide banner-swiper-slide"><a href="#"><img src="./image/bannerTwo.jpg" /></a></div>
+            <div class="swiper-slide banner-swiper-slide"><a href="#"><img src="./image/bannerThree.jpg" /></a></div>
+            <div class="swiper-slide banner-swiper-slide"><a href="#"><img src="./image/bannerTwo.jpg" /></a></div>
+            <div class="swiper-slide banner-swiper-slide"><a href="#"><img src="./image/bannerThree.jpg" /></a></div>
+        </div>
+
+        <!-- نقاط زیر اسلایدر -->
+        <div class="swiper-pagination banner-swiper-pagination"></div>
+
+        <!-- دکمه‌های قبلی و بعدی -->
+        <div class="swiper-button-prev banner-swiper-button-prev"></div>
+        <div class="swiper-button-next banner-swiper-button-next"></div>
+    </div>
+    @{
+        foreach (var category in categories)
+        {
+            var items = category.Items.Where(i => i.Active == true).Take(10).ToList();
+            string[] colors = ["BlueViolet", "Coral", "CornflowerBlue",];
+            int colorindex = categories.IndexOf(category) % colors.Count();
+            <div class="pt-3 shadow rounded-5" style="background-color: lavender;">
+                <!-- عنوان بخش -->
+			    <h1 class="text-center category-name" style="color:@colors[colorindex]">@category.Name</h1>
+
+                <!-- اسلایدر افقی محصولات (اسکرول افقی با Flex) -->
+                <div class="category-items d-flex">
+                    @foreach (var item in items)
+                    {
+                        ItemCardModel cardModel = new()
+                        {
+                            Id = item.Id,
+                            Title = item.Name,
+                            Image = item.Image,
+                            ImgAlt = item.Name,
+                            Link = $"/Items/ItemDetail/",
+                            Stock = item.Stock,
+                            Price = item.Price,
+                            SpacialOffer = item.SpacialOffer,
+                            DiscountedPrice = item.SpacialPrice ?? 0
+                        };
+                        // رندر کردن کارت محصول با Partial View
+                        <partial name="_ItemCard" model="cardModel"/>
+                    }
+                    <a class="border-1 rounded-5 shadow bg-white text-decoration-none text-black text-nowrap h-50 my-auto mx-2 p-3"
+                       asp-page="/Items/Index" asp-route-categoryid="@category.Id">
+                        نمایش همه
+                    </a>
+				</div>
+			</div>
+        }
+    }
+    <!-- بخش پنل‌های دسته‌بندی -->
+    <div class="container-fluid catagory-pannel my-2">
+        <div class="row">
+            @foreach (var pannel in Model.PannelCards)
+            {
+                // رندر هر پنل از طریق Partial View مربوطه
+                <partial name="_PannelCard" model="pannel" />
+            }
+        </div>
+    </div>
+
+    <!-- استایل‌های مخصوص اسلایدر -->
+    <style>
+        .banner-swiper-slide {
+            max-width: fit-content !important; /* جلوگیری از بزرگ شدن غیرضروری اسلاید */
+            border-radius: 20px !important; /* گرد کردن گوشه‌های تصاویر */
+        }
+        .category-items{
+            margin-bottom: 5rem;
+            overflow-x:auto;
+        }
+        .category-name{
+            margin-bottom: 2rem;
+        }
+    </style>
+
+</body>

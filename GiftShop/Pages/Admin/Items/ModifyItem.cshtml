@@ -1,0 +1,115 @@
+﻿@page
+@model GiftShop.Pages.Admin.Items.ModifyItemModel
+@{
+}
+<header>
+	<link href="~/css/admin/itemmodify.css" rel="stylesheet" />
+</header>
+@{
+	if (Model.EditMode == false)
+	{
+		<h2 class="text-center my-4">ایجاد آیتم جدید</h2>
+	}
+	else if (Model.EditMode == true)
+	{
+		<h1 class="text-center my-4">ویرایش آیتم</h1>
+	}
+	<form class="item-form" method="post" enctype="multipart/form-data">
+		<!--تصویر ایتم-->
+		<div class="item-image">
+			@if (Model.EditMode)
+			{
+				<img width="500" height="500" src="/image/items/@Model.Input.Image
+				" asp-for="Input.Image" />
+			}
+			<label class="image-label">آپلود تصویر</label>
+			<input type="file" accept=".jpg,.jpeg,.png,.gif" asp-for="Input.ImageFile" class="form-control" />
+				<span class="text-danger validation" asp-validation-for="Input.ImageFile"></span>
+			</div>
+			<!--نام ایتم-->
+			<div class="item-name">
+				<label class="">نام آیتم</label>
+			<input class="form-control" type="text" asp-for="Input.Name" />
+				<span class="text-danger validation" asp-validation-for="Input.Name"></span>
+			</div>
+			<!--موجودی ایتم-->
+			<div class="item-stock">
+				<label class="">موجودی آیتم</label>
+				<input class="form-control" type="number" asp-for="Input.Stock" />
+				<span class="text-danger" asp-validation-for="Input.Stock"></span>
+			</div>
+			<!--کاتوگوری ایتم-->
+			<div class="item-category">
+				<label asp-for="Input.CategoryId" class="">دسته بندی آیتم</label>
+				<select class="form-select" asp-for="Input.CategoryId" asp-items="@Model.CategoriesList">
+				<option value="0">انتخاب</option>
+				</select>
+				<span class="text-danger" asp-validation-for="Input.CategoryId"></span>
+			</div>
+			<!--توضیح ایتم-->
+			<div class="item-description">
+				<label class="">توضیح آیتم</label>
+				<input class="form-control" type="text" role="text" asp-for="Input.Description" />
+				<span class="text-danger" asp-validation-for="Input.Description"></span>
+			</div>
+			<!--قیمت ایتم-->
+			<div class="item-price">
+				<label>قیمت آیتم (تومان)</label>
+			<input id="Price" data-val-number="لطفاً یک عدد معتبر وارد کنید." class="form-control" type="text" asp-for="Input.Price" />
+				<span class="text-danger" asp-validation-for="Input.Price"></span>
+			</div>
+			<!--تخفیف ایتم-->
+			<div class="item-discount border-0">
+				<label>تخفیف آیتم (تومان)</label>
+				<div class="d-flex">
+					<span>تخفیف دارد</span><input id="discount-checkbox" asp-for="Input.Discount" class="form-check-reverse" type="checkbox" onchange="ShowOrHideInput('discount-input', 'discount-checkbox')"
+					 data-bs-toggle="#discount-input" />
+				<span>قیمت بعد از تخفیف</span>
+				<input data-val-number="لطفاً یک عدد معتبر وارد کنید." id="discount-input" class="form-control" type="number" asp-for="Input.DiscountPrice" />
+				</div>
+			<span class="text-danger" asp-validation-for="Input.Discount"></span>
+			<span class="text-danger" asp-validation-for="Input.DiscountPrice"></span>
+			</div>
+			<input hidden="hidden" asp-for="Input.EditMode" />
+		<div asp-validation-summary="All" class="text-danger"></div>
+			<button class="btn btn-primary item-submit-btn" type="submit">ثـبـت</button>
+		</form>
+	
+	
+	
+}
+
+@section Scripts{
+		<partial name="_ValidationScriptsPartial" />
+		<script src="~/js/admin/modifingitempage.js"></script>
+		<script src="~/lib/imask/imask.min.js"></script>
+	<script>
+		$.extend($.validator.messages, {
+			number: "لطفاً یک عدد معتبر وارد کنید."
+		});
+		const priceInput = document.getElementById('Price');
+		const rawValue = priceInput.value.replace('/', '.')
+			  const mask = IMask(priceInput, {
+		  mask: Number,              // built-in number mask
+		  thousandsSeparator: '/',   // thousand separator
+		  scale: 0,
+		  min: 1000,
+		  max: 100000000,
+		});
+		mask.value = rawValue;
+		mask.updateValue()
+		$(priceInput).on('blur change keyup', function (){
+			const clean = mask.unmaskedValue;
+			const orgianl = this.value;
+			this.value = clean;
+			$(this).valid();
+			this.value = orgianl;
+			mask.updateValue();
+		})
+		priceInput.closest('form').addEventListener('submit', function(e){
+			
+			priceInput.value = mask.unmaskedValue;
+			console.log('Sending clean value:', priceInput.value)
+		})
+	</script>
+}

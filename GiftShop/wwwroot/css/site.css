@@ -1,0 +1,302 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+@font-face {
+    font-family: 'shabnam-bold-fd';
+    src: url('../font/shabnam-bold-fd.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'shabnam-light-fd';
+    src: url('../font/shabnam-light-fd.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'shabnam-thin-fd';
+    src: url('../font/shabnam-thin-fd.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'vazir-black-fd';
+    src: url('../font/vazir-black-fd.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'vazir-light-fd';
+    src: url('../font/vazir-light-fd.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'vazir-thin-fd';
+    src: url('../font/vazir-thin-fd.ttf') format('truetype');
+}
+.font-family {
+    font-family: 'B Yekan'
+}
+
+
+
+@font-face {
+    font-family: 'yekan';
+    src: url('../font/yekan.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'iranian-sans';
+    src: url('../font/iranian-sans.otf') format('opentype');
+}
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.card-off-icon {
+			visibility: hidden;
+			margin-right: 1.2rem;
+			display: inline-flex;
+			letter-spacing: -1.5px;
+			padding: 0px 0.4rem 0px 0.4rem;
+			color: white;
+			background-color: red;
+			border-radius: 0.6rem;
+		}
+
+.best-sell-pannel {
+    background: rgba(255, 255, 255, 0);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(8.5px);
+    -webkit-backdrop-filter: blur(8.5px);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    margin-top: 3rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.1rem;
+    border-radius: 0.5rem;
+}
+
+.strike{
+    text-decoration: line-through;
+  
+}
+
+
+.banner{
+    display:inline-flex;
+    overflow-x:auto
+}
+.banner a{
+    width:100%;
+    height:5rem;
+}
+
+.banner-swiper {
+    overflow: visible !important;
+    --swiper-navigation-color: #F0FFFF;
+    --swiper-pagination-bullet-inactive-color: #999;
+    --swiper-pagination-color: #F0FFFF;
+}
+
+.banner-swiper-slide {
+    overflow: hidden;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.swiper-slide-active {
+    overflow: hidden;
+    border-radius: 20px !important;
+}
+
+.banner-swiper a img {
+    display: block;
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
+}
+
+@media (max-width: 576px) and (min-width: 1px) {
+    .banner-swiper {
+        width: auto;
+        height: 15rem;
+    }
+
+    .banner-swiper-slide {
+        transition: transform 0.3s ease;
+    }
+    .catagory-pannel .pannel-card {
+        width: 100%;
+        height: 11rem;
+
+       
+    }
+}
+
+@media (max-width: 768px) and (min-width: 577px) {
+    .banner-swiper {
+        width: auto;
+        height: 18rem;
+    }
+
+    .banner-swiper-slide {
+        transform: scale(1) !important;
+        transition: transform 0.3s ease;
+        z-index: 1;
+    }
+
+    .swiper-slide-active {
+        transform: scale(1.1) !important;
+        z-index: 2;
+    }
+    .catagory-pannel .pannel-card {
+        height: auto;
+    }
+}
+
+@media (min-width: 769px) {
+    .banner-swiper {
+        width: auto;
+        height: 18rem;
+    }
+
+    .banner-swiper-slide {
+        transform: scale(0.9) !important;
+        transition: transform 0.3s ease;
+        z-index: 1;
+    }
+
+    .swiper-slide-active {
+        transform: scale(1.1) !important;
+        z-index: 2;
+    }
+    .catagory-pannel .pannel-card {
+        
+        height: 13rem;
+        
+    }
+}
+
+
+
+
+.catagory-pannel .pannel-card {
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    border-radius: 20px;
+    background: rgba(0,3,0,0.6);
+    backdrop-filter: saturate(180%) blur(10px);
+    
+}
+
+ .catagory-pannel a {
+            object-fit: fill;
+            height: 100%;
+        }
+ .catagory-pannel a img {
+        border-radius: 20px;
+        box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+   }
+ .catagory-pannel a p{
+     font-size:1.5rem;
+     text-align:center;
+     align-content:center
+
+
+ }
+
+    /* Footer */
+.footer-basic {
+    padding: 40px 0;
+    background-color: #ffffff;
+    color: #4b4c4d;
+}
+
+    .footer-basic ul {
+        padding: 0;
+        list-style: none;
+        text-align: center;
+        font-size: 18px;
+        line-height: 1.6;
+        margin-bottom: 0;
+    }
+
+    .footer-basic li {
+        padding: 0 10px;
+    }
+
+    .footer-basic ul a {
+        color: inherit;
+        text-decoration: none;
+        opacity: 0.8;
+    }
+
+        .footer-basic ul a:hover {
+            opacity: 1;
+        }
+
+    .footer-basic .social {
+        text-align: center;
+        padding-bottom: 25px;
+    }
+
+        .footer-basic .social > a {
+            font-size: 24px;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            display: inline-block;
+            text-align: center;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+            margin: 0 8px;
+            color: inherit;
+            opacity: 0.75;
+        }
+
+   .footer-basic .social > a:hover {
+                opacity: 0.9;
+            }
+
+    .footer-basic .copyright {
+        margin-top: 15px;
+        text-align: center;
+        font-size: 15px;
+        color: #aaa;
+        margin-bottom: 0;
+    }
+
+.bi-instagram{
+    margin:0px 0px 5px 3px 
+}
+
+
+/* Item List */
+.item-list-grid {
+    display: inline-grid;
+    
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}

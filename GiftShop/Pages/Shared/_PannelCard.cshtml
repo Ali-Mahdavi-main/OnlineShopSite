@@ -1,0 +1,19 @@
+﻿@using GiftShop.Model
+
+@model PannelCardModel
+@{
+	string columnSizeClass = $"col-md-{Model.RowVerifir(Model.ColSize)}";
+	string imageSizeClass = $"col-{Model.RowVerifir(Model.ImageSize)}";
+}
+<link href="~/css/site.css" rel="stylesheet" />
+<div class="pannel-card col-12 @columnSizeClass my-1 position-relative gx-3" style="background-image:url('https://i.ibb.co/4Zqydm9G/vecteezy-abstract-white-and-light-gray-wave-modern-soft-luxury-11020176.jpg'); background-color:rgba(1,1,1, 1)">
+    <a href="#" class="text-decoration-none text-dark d-flex position-relative">
+        <div class="@imageSizeClass d-flex" style="z-index: 1;">
+            <img class="card-img h-100" src="@Model.Image" alt="@Model.Title"
+                 style="object-fit: cover; object-position:center;">
+        </div>
+        <div class=" flex-grow-1 d-flex align-items-center justify-content-center p-3 position-relative" style="z-index: 2;">
+            <p class="card-text m-0 text-center fs-5">@Model.Title</p>
+        </div>
+    </a>
+</div>

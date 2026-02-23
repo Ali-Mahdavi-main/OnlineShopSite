@@ -1,0 +1,283 @@
+﻿@page
+@using GiftShop.Model
+@model GiftShop.Areas.Identity.Pages.Account.UserPannelModel
+@{
+	var user = Model.AppUser;
+	var userName = User.Identity.Name ?? "";
+	string userFullName = user.FullName ?? "";
+	string userPhoneNumber = user.PhoneNumber ?? "";
+	string userEmail = user.Email ?? "";
+	string userState = user.State ?? "";
+	string userCity = user.City ?? "";
+	string userAddress = user.Address ?? "";
+	string userPostalCode= user.PostalCode ?? "";
+	
+}
+<body>
+	@{
+		if (TempData["SuccessMessege"] != null)
+		{
+			<div class="alert alert-success alert-dismissible fade show w-25 mx-auto">
+				حساب شما با موفقیت بروز رسانی شد
+				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+			</div>
+		}
+		if (TempData["ErrorMessage"] != null)
+		{
+			<div class="alert alert-danger alert-dismissible fade show w-25 mx-auto">
+				@TempData["ErrorMessage"]
+				<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+			</div>
+		}
+		
+	}
+<h2 class="text-center mt-5" style="color:dimgrey;">
+	@userName
+	<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" class="bi bi-person-circle mb-2" viewBox="0 0 16 16">
+		<path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
+		<path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1" />
+	</svg>	
+</h2>
+	<form method="post">
+<div id="user-pannel" class="user-pannel container align-items-center justify-content-center">
+	<div class="row">
+				<!-- نام و نام خانوادگی -->
+				<div class="col-12 col-md-6 col-lg-6 mt-4">
+					<span class="validation text-danger d-block" asp-validation-for="Input.FullName" ></span>
+
+					<div class="d-flex text-nowrap">
+						<p class="title">نام و نام خانوادگی : </p>
+
+						@{
+							string fullNameValue = string.IsNullOrEmpty(userFullName) ? "ثبت نشده" : userFullName;
+						}
+						<p class="value">@fullNameValue</p>
+
+						<input asp-for="Input.FullName" class="input" placeholder="ثبت نشده" value="@userFullName" />
+					</div>
+				</div>
+				
+			<!--شهر و استان -->
+			<div class=" col-12 col-md-6 col-lg-6  mt-4">
+					<span class="validation text-danger " asp-validation-for="Input.City"></span>
+					<span class="validation text-danger " asp-validation-for="Input.State"></span>
+				<div class="d-flex text-nowrap">
+				<p class="title">شهر و استان : </p>
+						@{
+							string stateAndCityValue = (string.IsNullOrEmpty(userCity) ? "ثبت نشده" : userState + "-" +userCity);
+							string cityBtn = string.IsNullOrEmpty(userCity) ? "شهر" : userCity;
+							string stateBtn = string.IsNullOrEmpty(userState) ? "استان" : userState;
+						}
+					<p class="value" style="height:49px;">@stateAndCityValue</p>
+				<div class="d-flex">
+					<div id="city-dropdown" class="dropdown input" style="border-radius:0;" >
+						<button id="city-dropdown-button" type="button" class="btn dropdown-toggle shadow-none" data-bs-toggle="dropdown" aria-expanded="false">
+							@cityBtn
+						</button>
+						<ul id="city-dropdown-menu" class="dropdown-menu" style="max-height:10rem; overflow-y:auto; overflow-x:hidden;">
+						</ul>
+								<input id="city-input" asp-for="Input.City" style="visibility:hidden; position:absolute" required value="@userCity" />
+					</div>
+					<div id="state-dropdown" class="dropdown input ">
+						<button id="state-dropdown-button" type="button" class="btn dropdown-toggle shadow-none" data-bs-toggle="dropdown" aria-expanded="false" >
+							@stateBtn
+						</button>
+						<ul id="state-dropdown-menu" class="dropdown-menu" style="max-height:10rem; overflow-y:auto; overflow-x:hidden;">
+						</ul>
+								<input id="state-input" asp-for="Input.State" style="visibility:hidden; position:absolute" required value="@userState"/>
+					</div>
+						</div>
+					</div>
+			</div>
+			<!-- تلفن همراه -->
+
+				<div class="col-12 col-md-6 col-lg-6 mt-4">
+					<span class="validation text-danger d-block" asp-validation-for="Input.PhoneNumber" ></span>
+					<div class="d-flex text-nowrap">
+						<p class="title">تلفن همراه : </p>
+						@{
+							string phoneNumberValue = string.IsNullOrEmpty(userPhoneNumber) ? "ثبت نشده" : userPhoneNumber;
+						}
+						<p class="value">@phoneNumberValue</p>
+						<input asp-for="Input.PhoneNumber" class="input" placeholder="ثبت نشده" value="@userPhoneNumber" />
+					</div>
+				</div>
+				<!-- آدرس -->
+				<div class="col-12 col-md-6 col-lg-6 mt-4">
+					<span class="validation text-danger d-block " asp-validation-for="Input.Address"></span>
+					<div class="d-flex text-nowrap">
+						<p class="title">آدرس : </p>
+						@{
+							string addressValue = string.IsNullOrEmpty(userAddress) ? "ثبت نشده" : userAddress;
+						}
+						<p class="value">@addressValue</p>
+						<input asp-for="Input.Address" class="input" placeholder="ثبت نشده" value="@userAddress" />
+					</div>
+				</div>
+				<!-- ایمیل -->
+				<div class="col-12 col-md-6 col-lg-6 mt-4">
+					<span class="validation text-danger d-block" asp-validation-for="Input.Email"></span>
+					<div class="d-flex text-nowrap">
+						<p class="title">ایمیل : </p>
+						@{
+							string emailValue = string.IsNullOrEmpty(userEmail) ? "ثبت نشده" : userEmail;
+						}
+						<p class="value">@emailValue</p>
+						<input asp-for="Input.Email" class="input" placeholder="ثبت نشده" value="@userEmail" />
+					</div>
+				</div>
+				<!-- کد پستی -->
+				<div class="col-12 col-md-6 col-lg-6 mt-4">
+					<span class="validation text-danger d-block" asp-validation-for="Input.PostalCode"></span>
+					<div class="d-flex text-nowrap">
+						<p class="title">کدپستی : </p>
+						@{
+							string postalCodeValue = string.IsNullOrEmpty(userPostalCode) ? "ثبت نشده" : userPostalCode;
+						}
+						<p class="value">@postalCodeValue</p>
+						<input asp-for="Input.PostalCode" class="input" placeholder="ثبت نشده" value="@userPostalCode" />
+					</div>
+				</div>
+</div>
+		</div>
+<div class="d-flex justify-content-center align-items-center mt-3">
+		<button type="button" id="edit-button" class=" btn btn-outline-primary btn-lg ms-2"  onclick="ChangeViewMode()">ویرایش</button>
+		<button type="button" id="save-button" class=" btn btn-outline-primary btn-lg ms-2" data-bs-toggle="modal" data-bs-target="#staticBackdrop" style="display:none;">ذخیره</button>
+		<button asp-page-handler="Cancel" type="submit" id="cancel-button" class=" btn btn-outline-danger btn-lg" onclick="ChangeViewMode()" style="display:none;">لغو</button>
+</div>
+	<!-- Modal -->
+	<div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header text-center">
+					<h1 class="modal-title fs-5" id="staticBackdropLabel">آیا میخواهید اطلاعات وارد شده ثبت شود؟</h1>
+				</div>
+				
+				<div class="modal-footer text-center">
+					<button type="submit" class="btn btn-primary ">ثبت</button>
+					<button type="button" class="btn btn-secondary ms-auto" data-bs-dismiss="modal">بازگشت</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</form>	
+</body>
+
+<style>
+    .user-pannel{
+		border: 1px solid darkgray;
+		border-radius: 20px;
+		background-color: Gainsboro;
+	}
+	.user-pannel .value , .title, .input{
+		margin-right: 5px;
+		background-color:whitesmoke;
+		color:black;
+		
+
+	}
+	.user-pannel .row{
+		margin-right: 0;
+	}
+	.user-pannel .title {
+		border-radius: 0 20px 20px 0;
+		padding: 12px;
+		height: 49px;
+	}
+
+	.user-pannel .value {
+		border-radius: 20px 0 0 20px;
+		padding: 12px;
+	}
+
+	.user-pannel .input {
+		border-radius: 10px 0 0 10px;
+		padding: 10px;
+		display: none;
+		border: 1px solid black !important;
+		min-width: fit-content;
+		width: fit-content;
+		max-width: fit-content;
+		height: 49px !important;
+	}
+	.dropdown{
+		min-width: 100px !important;
+		
+	}
+	.dropdown-toggle:focus, .dropdown-toggle:active {
+		border: none !important;
+		box-shadow: none !important;
+	}
+	.validation{
+		position: relative;
+		bottom: 5px;
+		font-size: 13px;
+		margin-right: 2rem;
+		margin-bottom: 0.4rem;
+	}
+</style>
+<script>
+	let isViewing = true;
+	let editColors = ["lavender","thistle"];
+	let colorCounts = 0
+	function ChangeViewMode(){
+		if(isViewing == true){
+			console.log("chanig to edit mode")
+			for (let value of document.getElementsByClassName("value")) {
+		for (let input of document.getElementsByClassName("input")) {
+			value.style.display = "none";
+			input.style.display = "block";
+		}
+	}
+			document.getElementById("user-pannel").style.border = "3px dashed darkgray";
+			if(colorCounts >= editColors.length){
+				colorCounts = 0;
+			}
+			document.getElementById("user-pannel").style.backgroundColor = editColors[colorCounts];
+			colorCounts ++;
+			document.getElementById("cancel-button").style.display = "block"
+			document.getElementById("save-button").style.display = "block"
+			document.getElementById("edit-button").style.display = "none"
+			document.getElementById("edit-button").textContent = "تایید"
+			isViewing = !isViewing;
+		}	
+		else{
+		console.log("changing to view mode")
+		for(let value of document.getElementsByClassName("value")){
+				for(let input of document.getElementsByClassName("input")){
+				value.contentEditable;
+				input.contentEditable;
+				value.style.display = "block";
+				input.style.display = "none";
+				}
+			}
+		document.getElementById("user-pannel").style.border = "1px solid darkgray";
+		document.getElementById("user-pannel").style.backgroundColor = "Gainsboro";
+		document.getElementById("cancel-button").style.display = "none"
+		document.getElementById("save-button").style.display = "none"
+		document.getElementById("edit-button").style.display = "block"
+		document.getElementById("edit-button").textContent = "ویرایش"
+			isViewing = !isViewing;
+		};
+	};
+	document.getElementById("save-button").addEventListener("click", () => {
+		console.log("state selected !!!!!!!");
+		let city = document.getElementById("city-dropdown-button");
+		let state = document.getElementById("state-dropdown-button");
+		let cityInput = document.getElementById("city-input");
+		let stateInput = document.getElementById("state-input");
+		if (!city.textContent.includes("شهر") && !state.textContent.includes("استان")){
+		document.getElementById("state-input").value = state.textContent;
+		document.getElementById("city-input").value = city.textContent;
+		}
+		else{
+			document.getElementById("state-input").value = "";
+			document.getElementById("city-input").value = "";
+		}
+		console.log("state and city : " + document.getElementById("state-input").value + " " + document.getElementById("city-input").value)
+	})
+</script>
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+	<script src="~/js/getcitiesandstatesapi.js"></script>
+}

@@ -1,0 +1,48 @@
+﻿@using GiftShop.Model
+@using System.Reflection
+@model UserInformationField;
+@{
+	string value = string.IsNullOrEmpty(Model.Value) ? "ثبت نشده" : Model.Value; // چک میکنه که اگه مقدار ولیو هر فیلد خالی باشه بنویسه ثبت نشده
+
+
+	if(string.IsNullOrEmpty(Model.SecondValue)){
+<div class="d-flex col-12 col-md-6 col-lg-6 text-nowrap mt-4">
+	<p class="title">@Model.Title : </p>
+	<P class="value">@value </P>
+	<form id="full-name-f" method="post">
+		<input name="@Model.Title" asp-for="InputModel" class="input" placeholder="ثبت نشده" value="@Model.Value" />
+		<span asp-validation-for="@Model.Value"></span>
+	</form>
+		</div>
+	}
+	else
+	{
+		<div class="d-flex col-12 col-md-6 col-lg-6 text-nowrap mt-4">
+			<p class="title">@Model.Title : </p>
+			<P class="value">@value </P>
+			<div class="d-flex">
+				<div id="city-dropdown" class="dropdown input" style="max-height:48px; border-radius:0;">
+					<button id="city-dropdown-button" type="button" class="btn dropdown-toggle shadow-none" data-bs-toggle="dropdown" aria-expanded="false">
+					 شهر
+					</button>
+					<ul id="city-dropdown-menu" class="dropdown-menu" style="max-height:10rem; overflow-y:auto; overflow-x:hidden;">
+					</ul>
+				</div>
+				<div id="state-dropdown" class="dropdown input " style="max-height:48px;">
+					<button id="state-dropdown-button" type="button" class="btn dropdown-toggle shadow-none" data-bs-toggle="dropdown" aria-expanded="false" style="margin-bottom: 10px !important">
+					استان
+					</button>
+					<ul id="state-dropdown-menu" class="dropdown-menu" style="max-height:10rem; overflow-y:auto; overflow-x:hidden;">
+					</ul>
+				</div>
+			</div>	
+		</div>
+	}
+}
+
+<style>
+	.dropdown-toggle:focus, .dropdown-toggle:active {
+		border: none !important;
+		box-shadow: none !important;
+	}
+</style>

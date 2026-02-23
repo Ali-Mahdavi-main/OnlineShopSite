@@ -1,0 +1,56 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="register-window mt-5">
+    <div class="flex-fill flex-md-grow-0" style=" width: 100%;">
+    <form class="d-flex flex-column align-items-center" id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
+		<h2 class="text-center pt-3 pb-2">ثبت نام</h2>
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+        <div class="form-floating mb-3">
+            <input asp-for="Input.PhoneNumber" class="form-control" autocomplete="username" aria-required="true" placeholder="09*******" />
+            <label asp-for="Input.PhoneNumber" class="form-label" >شماره موبایل</label>
+            <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+        </div>
+        <button id="registerSubmit" type="submit" class="mb-3 btn btn-lg btn-primary text-center">دریافت کد تایید</button>
+    </form>
+	</div>
+</div>
+    
+<style>
+    .register-window{
+        display:flex;
+        flex-direction: column;
+        width:50%;
+        margin-inline: auto;
+        border: 1px solid silver;
+        border-radius: 10px;
+        box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    .form-floating, .register-window button {
+           width: 90%;
+           
+           
+            
+        }
+
+    .form-floating > label {
+        right: 0 !important; 
+        left: auto !important; 
+        text-align: right !important;
+        padding-right: 1rem; 
+    }
+    .form-floating > input,
+    .form-floating > input::placeholder {
+        text-align: right !important;
+    }
+</style>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

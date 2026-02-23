@@ -1,0 +1,95 @@
+﻿body {
+}
+/* تنظیمات بخش منوی بالای صفحه */
+.top-menu {
+    display: flex;
+}
+
+    /* فاصله‌گذاری لینک‌های داخل منو */
+    .top-menu a {
+        margin-top: 15px;
+        margin-right: 15px;
+    }
+
+    /* حذف خط زیر عنوان‌ها در منو */
+    .top-menu h5 {
+        text-decoration: none;
+    }
+
+    /* چیدمان افقی لیست منو و حذف استایل پیش‌فرض */
+    .top-menu ul {
+        display: flex;
+        margin-top: 10px;
+        list-style-type: none;
+    }
+
+    /* تنظیم فضای فرم جستجو برای پر کردن محیط در دسترس */
+    .top-menu form {
+        flex: 1;
+        max-height: 70px;
+    }
+
+        /* ثابت کردن اندازه دکمه‌های داخل فرم */
+        .top-menu form button {
+            max-width: 50px;
+            min-width: 50px;
+        }
+
+/* استایل آیتم‌های دراپ‌داون و تراز کردن متن */
+.dropdown-item {
+    text-align: start !important;
+    margin-right: 0 !important;
+    margin-top: 5px !important;
+}
+.srch-form {
+    display: flex;
+    margin-inline: auto;
+    margin-block: 1rem;
+    max-width: 500px;
+    min-width: 350px;
+    height: 50px;
+}
+
+.srch-input {
+    border: 1px solid black;
+    border-radius: 40px;
+    min-width: 90px;
+    
+}
+
+.srch-btn {
+    border: 1px solid black;
+    background-color: white;
+    border-radius: 50%;
+    padding: 0;
+    margin-left: 0.5rem;
+    min-width: 50px
+}
+
+    .srch-btn svg {
+        margin: 0;
+        position: relative;
+        right: 2px;
+        bottom: 1px;
+    }
+/* تنظیمات ریسپانسیو برای مانیتورهای کوچک و تبلت */
+@media (max-width: 885px) and (min-width: 0px) {
+    .top-menu {
+        flex-wrap: wrap; /* شکستن خط در صورت کمبود جا */
+    }
+
+        .top-menu ul {
+            order: 7; /* انتقال لیست به انتهای چیدمان */
+            margin-top: 0px;
+            padding-right: 0px;
+        }
+
+        .top-menu form {
+            margin-right: 20px;
+        }
+
+    /* ایجاد شکست خط کامل برای المان جداکننده */
+    .line-break {
+        flex-basis: 100%;
+    }
+}

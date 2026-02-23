@@ -1,0 +1,184 @@
+﻿body {
+}
+    /* ==========================================================================
+   استایل‌های صفحه جزئیات آیتم / سبد خرید
+   ========================================================================== */
+
+    /* ظرف اصلی صفحه جزئیات آیتم */
+    .item-detail
+{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    margin-top: 3rem;
+    font-family: 'B Yekan', sans-serif;
+}
+
+/* ردیف هر آیتم داخل سبد خرید */
+.cart {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    color: dimgray;
+    margin-block: 0.5rem;
+    border: 1px solid gray;
+    border-radius: 20px;
+    height: 120px;
+    overflow: hidden;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+/* تصویر محصول */
+.item-image {
+    width: 123px;
+    min-width: 123px;
+    max-width: 123px;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0 20px 20px 0;
+}
+
+/* متن‌های داخل آیتم سبد (نام، تعداد، قیمت) */
+.item-text {
+    margin-inline: 1rem 3rem;
+    margin-block: auto;
+    font-size: 20px;
+    text-wrap: pretty;
+}
+
+.quantity {
+    margin-inline: 1rem 3rem;
+    margin-block: auto;
+    font-size: 20px;
+    flex: 1;
+}
+
+.price {
+    margin-top: 2rem;
+    margin-right: 3rem;
+    font-size: 20px;
+    white-space: nowrap;
+}
+
+/* پنل سمت راست - اطلاعات پرداخت و جزئیات */
+.detail-pannel {
+    display: flex;
+    flex-direction: column;
+    min-width: 350px;
+    margin-right: 20px;
+    border: 1px solid gray;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+}
+
+    .detail-pannel p {
+        display: flex;
+        align-items: center;
+        font-size: 15px;
+        margin-right: 2rem;
+        margin-bottom: 1.5rem;
+    }
+
+        .detail-pannel p:first-child {
+            margin-top: 2rem;
+        }
+
+    .detail-pannel span {
+        margin-left: 1rem;
+        margin-right: auto;
+    }
+
+    .detail-pannel form {
+        margin: auto 0;
+    }
+
+/* لیست آیتم‌ها (قابل اسکرول) */
+.items-pannel {
+    height: 420px;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* دکمه حذف آیتم */
+.item-delete-btn {
+    min-width: 50px;
+}
+
+.delete {
+    width: 50px;
+    height: 100%;
+    background-color: #FF2E2E;
+    color: snow;
+    border-radius: 20px;
+    margin-right: auto;
+}
+
+/* آیکون تخفیف / پیشنهاد ویژه */
+.card-off-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    margin-right: 0;
+}
+.pay-form {
+    display: flex;
+    justify-content: center;
+}
+/* دکمه پرداخت */
+#pay-button {
+    background-color:red ;
+    border-color: white;
+    padding-inline:1.5rem;
+    padding-block: 0.7rem;
+    margin-top: 3rem;
+    margin-bottom: 1rem;
+}
+/* ==========================================================================
+   استایل‌های ریسپانسیو (موبایل و تبلت)
+   ========================================================================== */
+
+@media (max-width: 1090px) {
+    /* تغییر چیدمان به عمودی در صفحه‌های کوچک */
+    .item-detail {
+        flex-direction: column;
+    }
+
+    .detail-pannel {
+        margin-right: 0;
+        margin-bottom: 1.5rem;
+    }
+
+    /* ارتفاع کمتر برای آیتم‌های سبد در موبایل */
+    .cart {
+        height: 80px;
+    }
+
+    /* تنظیم فونت و حاشیه‌ها برای نمایش بهتر در صفحه کوچک */
+    .item-text,
+    .quantity,
+    .price {
+        margin-inline: 10px;
+        font-size: 1rem;
+    }
+
+    /* مخفی کردن آیکون ضربدر در موبایل */
+    .cross-svg {
+        display: none;
+    }
+
+    .quantity,
+    .price {
+        flex: 1;
+    }
+
+    .price {
+        max-width: 100px;
+        margin-top: 1.8rem;
+    }
+
+}
+

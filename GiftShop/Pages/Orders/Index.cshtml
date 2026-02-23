@@ -1,0 +1,54 @@
+﻿@page
+@model GiftShop.Pages.Orders.IndexModel
+@{
+	var orders = Model.Orders;
+	
+}
+
+@{// نشان دادن آیکون سبد خالی
+	if (!orders.Any()){
+		<div id="no-order" class="text-center mt-5">
+			
+			<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" fill="currentColor" class="bi bi-cart" viewBox="0 0 16 16">
+				<path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+			</svg>
+			<p class="fw-bold mt-2">هیچ سفارشی ثبت نشده است!</p>
+
+		</div>
+		<style>
+		#no-order{
+			width: 100%;
+			height: 30rem;
+			color:darkgray;
+			font-size:20px
+		}
+		#no-order svg{
+			margin-top: 10rem;
+		}
+		</style>
+	}
+	else
+	{
+		<div class="d-flex flex-column justify-content-center mx-xl-5 mx-2">
+			@foreach(var order in orders)
+			{
+				<a class=" d-flex w-100 border shadow my-2  rounded-3 align-items-center text-decoration-none text-black " asp-page="/Orders/OrderDetail" asp-route-orderid="@order.Id">
+					@{	string state = order.Status == GiftShop.Model.Order.OrderStatus.Completed ? "پرداخت شده" : "ارسال شده";
+						var items = order.OrderItems.Select(oi => oi.Item).ToList();
+					<p class="mx-2  text-center rounded-3 border-3 p-1 shadow">@order.OrderDate.ToString(" yyyy/MM/dd")</p>
+						<div class="d-flex flex-grow-1 me-2">
+					@for(var i = 0; i < items.Count && i < 3; i++)
+						{
+								<img class="m-2 rounded-2" width="75" height="75" src="~/image/Items/@items[i].Image" alt="@items[i].Name" />
+						}
+						</div>
+					}
+					
+					<p class="ms-2 p-2 text-nowrap border-3 rounded-3 shadow " style="color:black;background-color:lightgreen">@state</p>
+					
+				</a>
+			}
+		</div>
+		
+	}
+}

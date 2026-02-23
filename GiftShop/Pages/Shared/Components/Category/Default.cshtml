@@ -1,0 +1,9 @@
+﻿@model List<GiftShop.Model.Category>
+
+	@foreach (var category in Model)
+	{
+		@if(!string.IsNullOrEmpty(category.Name))
+	{
+		<li class="nav-item"><a class="nav-link" asp-page="/items/index" asp-route-categoryid="@category.Id">@category.Name</a></li>
+	}
+	}

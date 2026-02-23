@@ -1,0 +1,76 @@
+﻿@page
+@model GiftShop.Areas.Identity.Pages.Account.ConfirmPhoneNumber
+@{
+    ViewData["title"] = "Confirm PhoneNumber";
+}
+
+
+<div class="register-window mt-5">
+    <div class="flex-fill flex-md-grow-0" style=" width: 100%;">
+    <form class="d-flex flex-column align-items-center" id="registerForm"  method="post">
+		<h2 class="text-center pt-3 pb-4">تایید شماره موبایل </h2>
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="form-floating mb-4 position-relative">
+                <input asp-for="InputCode" class="form-control pe-5 " placeholder="رمز یکبار مصرف" />
+                <label asp-for="InputCode">کد ارسال شده را وارد کنید</label>
+                <button id="resendButton" type="submit" asp-page-handler="Resend" class="btn btn-outline-secondary position-absolute start-0 top-0 h-100 w-25 mb-3 text-center" formnovalidate="true">ارسال مجدد کد</button>
+            </div>
+            <span asp-validation-for="InputCode" class="text-danger mb-2"></span>
+        <a class="mb-4 text-decoration-none" asp-page="Register">ویرایش شماره موبایل</a>
+        <button id="registerSubmit" type="submit" asp-page-handler="Verify" class="mb-4 btn btn-lg btn-primary text-center">تایید</button>
+    </form>
+	</div>
+</div>
+    
+<style>
+    .register-window{
+        display:flex;
+        flex-direction: column;
+        width:50%;
+        min-width: 370px;
+        margin-inline: auto;
+        border: 1px solid silver;
+        border-radius: 10px;
+        box-shadow: rgba(0, 0, 0, 0.08) 0px 0px 0px 1px;
+        align-items: center;
+        justify-content: center;
+
+    }
+
+    .form-floating, .register-window button {
+           width: 90%; 
+        }
+
+    .form-floating > label {
+        right: 0 !important; 
+        left: auto !important; 
+        text-align: right !important;
+        padding-right: 1rem; 
+    }
+    .form-floating > input,
+    .form-floating > input::placeholder {
+        text-align: right !important;
+    }
+</style>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+<script>
+    let timer = 30;
+    const resendButton = document.getElementById("resendButton");
+    function StartTimer(){
+        resendButton.disabled = true;
+        resendButton.textContent = 'ارسال مجدد ' + timer;
+        const Interval = setInterval(()=>{
+            --timer;
+            resendButton.textContent = 'ارسال مجدد ' + timer;
+            if(timer <= 0){
+                clearInterval(Interval)
+                resendButton.disabled = false;
+                resendButton.textContent = 'ارسال مجدد کد'
+                timer = 30;
+            }
+        }, 1000);
+    };
+      StartTimer();
+</script>

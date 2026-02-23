@@ -1,0 +1,82 @@
+﻿body {
+}
+.main{
+    display:flex;
+    flex-direction:column;
+    font-family: 'B Yekan';
+    margin-block:2rem;
+    
+}
+.sale-pannel {
+    display: flex;
+    flex-direction:column;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 20px;
+}
+.item-pannel {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 20px;
+    
+}
+#ItemList {
+    max-width: 30rem;
+    min-width: 300px;
+    
+}
+.item-body {
+    display: flex;
+    padding: 1rem;
+    border-bottom: 1px solid lightgrey;
+   border-radius: 10px;
+   color: #282828;
+    font-size: medium;
+    text-decoration:none;
+    text-wrap:nowrap;
+    margin-block:1rem;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.item-name{
+    flex: 1;
+}
+.unit-sold{
+    width: 90px;
+    text-align:center;
+}
+
+.s-p-buttons {
+    display: flex;
+    justify-content: center;
+    margin: 1rem;
+}
+.s-p-buttons button {
+    margin-inline: 1rem;
+}
+#PriceDisplay, #PriceTitle, #Tooman{
+    font-size: 15px;
+    font-family:'Vazir FD-WOL';
+    color: black 
+}
+#PriceDisplay{
+    font-size: 20px;
+}
+#SaleChart{
+    max-height: 350px;
+    width: auto;
+    margin: 1rem;
+}
+#ItemChart {
+    max-width: 30rem;
+    max-height: 30rem;
+    min-width: 30rem;
+    min-height: 30rem;
+    margin: 1rem;
+}
+
+@media (max-width: 830px) and (min-width: 1px){
+    .item-pannel{
+        flex-direction:column;
+    }
+}
